@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Performance Predictor</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="header">
+            <div class="logo">SP</div>
+            <p class="tag">MACHINE LEARNING PROJECT</p>
+            <h1>Student Performance Predictor</h1>
+            <p class="subtitle">
+                Predict student academic performance using
+                classroom activity and attendance details.
+            </p>
+        </header>
+
+        <section class="card">
+
+            <h2>Enter Student Details</h2>
+            <p class="description">
+                Fill in the details below to generate a prediction.
+            </p>
+
+            <form method="POST" action="/">
+
+                <div class="form-group">
+                    <label for="raisedhands">Raised Hands</label>
+                    <input
+                        type="number"
+                        id="raisedhands"
+                        name="raisedhands"
+                        min="0"
+                        max="100"
+                        placeholder="Enter value (0-100)"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="visited_resources">
+                        Visited Resources
+                    </label>
+                    <input
+                        type="number"
+                        id="visited_resources"
+                        name="visited_resources"
+                        min="0"
+                        max="99"
+                        placeholder="Enter value (0-99)"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="discussion">Discussion Score</label>
+                    <input
+                        type="number"
+                        id="discussion"
+                        name="discussion"
+                        min="1"
+                        max="99"
+                        placeholder="Enter value (1-99)"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="absence">Student Absence Days</label>
+                    <select id="absence" name="absence" required>
+                        <option value="">Select absence category</option>
+                        <option value="Under-7">Under-7 days</option>
+                        <option value="Above-7">Above-7 days</option>
+                    </select>
+                </div>
+
+                <button type="submit">
+                    Predict Student Performance
+                </button>
+
+            </form>
+
+            {% if error %}
+                <div class="result error">
+                    <h3>Input Error</h3>
+                    <p>{{ error }}</p>
+                </div>
+            {% endif %}
+
+            {% if prediction %}
+                <div class="result success">
+                    <h3>Prediction Result</h3>
+                    <p class="prediction">{{ prediction }}</p>
+
+                    {% if confidence is not none %}
+                        <p class="confidence">
+                            Model confidence estimate: {{ confidence }}%
+                        </p>
+                    {% endif %}
+                </div>
+            {% endif %}
+
+        </section>
+
+        <footer>
+            Student Performance Prediction | Powered by Flask & MLP
+        </footer>
+
+    </main>
+
+</body>
+</html>
